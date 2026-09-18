@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta Cultura — eventos culturais em São Paulo</title>
+<meta name="description" content="Shows, teatro, exposições, festivais e concertos gratuitos e pagos em São Paulo, reunidos em um só lugar. Busque por data, região, categoria e acessibilidade.">
+<meta name="theme-color" content="#FBFAF8">
+<link rel="canonical" href="https://exemplo.conectacultura.com.br/">
+
+<!-- Open Graph / redes sociais (troque a URL e a imagem ao publicar) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Conecta Cultura">
+<meta property="og:title" content="Conecta Cultura — eventos culturais em São Paulo">
+<meta property="og:description" content="Descubra shows, teatro, exposições e festivais gratuitos e pagos na capital paulista.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FF2E93'/><circle cx='50' cy='50' r='22' fill='%23FF8A00'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<!-- SEO local: dados estruturados do site. Os eventos reais devem gerar
+     seus próprios blocos schema.org/Event no back-end. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Conecta Cultura",
+  "inLanguage": "pt-BR",
+  "description": "Agenda de eventos culturais gratuitos e pagos na cidade de São Paulo.",
+  "areaServed": { "@type": "City", "name": "São Paulo" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="topo">
+  <div class="wrap header-inner">
+    <a class="brand" href="#topo" aria-label="Conecta Cultura, página inicial">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Conecta Cultura</span>
+    </a>
+
+    <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+      <a href="#explorar">Explorar eventos</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#sobre">Sobre o projeto</a>
+    </nav>
+
+    <div class="header-acoes">
+      <button class="icon-btn fav-toggle" id="abrir-favoritos" aria-expanded="false" aria-controls="painel-favoritos"
+              aria-label="Ver eventos favoritos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 7a4 4 0 0 1 7 3.7C19 15.4 12 20 12 20z"/></svg>
+        <span class="fav-badge" id="fav-badge" hidden>0</span>
+      </button>
+      <a class="btn btn-pill header-cta" href="#explorar">Encontrar eventos</a>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-principal">
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      <span class="sr-only">Abrir menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ FAIXA DE MARQUISE ============
+     Ticker contínuo com os títulos em cartaz, como o letreiro luminoso
+     de um teatro. Conteúdo gerado a partir dos dados de demonstração. -->
+<div class="marquise" aria-hidden="true">
+  <div class="marquise-trilho" id="marquise-trilho"></div>
+</div>
+
+<main id="conteudo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="hero-kicker">Agenda cultural da capital paulista</p>
+      <h1 class="hero-title">A cultura de São Paulo<br>está esperando<br><em>por você</em></h1>
+      <p class="hero-lead">
+        Shows, teatro, dança, exposições, cinema e festivais — gratuitos e pagos —
+        reunidos em um só lugar, com data, endereço, preço e acessibilidade sempre à vista.
+      </p>
+
+      <form class="hero-search" id="form-busca-hero" role="search">
+        <label class="sr-only" for="busca-hero">Buscar evento, artista, espaço cultural ou categoria</label>
+        <input id="busca-hero" type="search" autocomplete="off"
+               placeholder="Busque por evento, artista, espaço ou categoria">
+        <button class="btn btn-solid" type="submit">Buscar</button>
+      </form>
+
+      <div class="hero-chips" role="group" aria-label="Filtros rápidos">
+        <button class="chip" data-quick="hoje">Hoje</button>
+        <button class="chip" data-quick="fimdesemana">Este fim de semana</button>
+        <button class="chip" data-quick="gratuitos">Gratuitos</button>
+        <button class="chip" data-quick="cat:shows">Shows</button>
+        <button class="chip" data-quick="cat:teatro">Teatro</button>
+        <button class="chip" data-quick="cat:concerto">Música</button>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn btn-solid btn-lg" href="#explorar">Explorar eventos</a>
+        <a class="btn btn-pill btn-lg" href="#mapa">Ver no mapa</a>
+      </div>
+
+      <dl class="hero-stats" id="hero-stats" aria-label="Números da programação em demonstração">
+        <div class="stat"><dt>eventos catalogados</dt><dd data-stat="total">0</dd></div>
+        <div class="stat"><dt>são gratuitos</dt><dd data-stat="gratuitos">0</dd></div>
+        <div class="stat"><dt>linguagens culturais</dt><dd data-stat="categorias">0</dd></div>
+        <div class="stat"><dt>regiões cobertas</dt><dd data-stat="regioes">0</dd></div>
+      </dl>
+    </div>
+
+    <!-- Composição visual: gradiente + silhuetas da cena cultural.
+         É arte vetorial própria, não fotografia de evento real. -->
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <svg class="hero-skyline" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+        <g fill="currentColor">
+          <rect x="20"  y="120" width="70"  height="140" rx="2"/>
+          <rect x="104" y="70"  width="46"  height="190" rx="2"/>
+          <rect x="164" y="150" width="90"  height="110" rx="2"/>
+          <rect x="268" y="40"  width="38"  height="220" rx="2"/>
+          <rect x="320" y="110" width="110" height="150" rx="2"/>
+          <rect x="446" y="86"  width="52"  height="174" rx="2"/>
+          <rect x="512" y="140" width="128" height="120" rx="2"/>
+          <rect x="654" y="54"  width="44"  height="206" rx="2"/>
+          <rect x="712" y="126" width="96"  height="134" rx="2"/>
+          <rect x="822" y="92"  width="60"  height="168" rx="2"/>
+          <rect x="896" y="146" width="112" height="114" rx="2"/>
+          <rect x="1022" y="76" width="42"  height="184" rx="2"/>
+          <rect x="1078" y="132" width="102" height="128" rx="2"/>
+          <circle cx="127" cy="46" r="10"/>
+          <circle cx="676" cy="30" r="8"/>
+          <circle cx="1043" cy="52" r="7"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORAR: FILTROS + RESULTADOS ============ -->
+  <section class="explorar" id="explorar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Explorar a<br>programação <em>inteira</em></h2>
+        <p class="section-note">
+          Combine data, região, preço e recursos de acessibilidade. Os filtros continuam
+          valendo quando você troca entre lista e mapa.
+        </p>
+      </div>
+
+      <div class="explorar-bar" id="mapa">
+        <form class="busca-linha" id="form-busca" role="search">
+          <label class="sr-only" for="busca">Buscar eventos</label>
+          <svg class="busca-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <input id="busca" type="search" autocomplete="off" placeholder="Evento, artista, espaço cultural…">
+        </form>
+
+        <div class="bar-actions">
+          <button class="btn btn-pill filtros-toggle" id="abrir-filtros" aria-expanded="false" aria-controls="painel-filtros">
+            Filtros <span class="badge-count" id="badge-filtros" hidden>0</span>
+          </button>
+
+          <label class="sr-only" for="ordenacao">Ordenar resultados</label>
+          <select id="ordenacao" class="select">
+            <option value="relevancia">Relevância</option>
+            <option value="data">Data mais próxima</option>
+            <option value="proximidade">Proximidade</option>
+            <option value="preco">Menor preço</option>
+          </select>
+
+          <div class="view-switch" role="tablist" aria-label="Forma de visualizar os eventos">
+            <button role="tab" id="tab-lista" aria-selected="true" aria-controls="painel-lista" class="is-active" data-view="lista">Lista</button>
+            <button role="tab" id="tab-mapa" aria-selected="false" aria-controls="painel-mapa" data-view="mapa">Mapa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorar-corpo">
+
+        <!-- ---- Painel de filtros ---- -->
+        <aside class="filtros" id="painel-filtros" aria-label="Filtros de busca">
+          <div class="filtros-head">
+            <h3>Filtros</h3>
+            <button class="icon-btn fechar-filtros" id="fechar-filtros"><span class="sr-only">Fechar filtros</span><span aria-hidden="true">×</span></button>
+          </div>
+
+          <fieldset class="filtro-grupo">
+            <legend>Categoria</legend>
+            <div class="checkbox-lista" id="filtro-categorias"></div>
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Quando</legend>
+            <div class="radio-lista" id="filtro-periodo"></div>
+            <div class="intervalo" id="intervalo-personalizado" hidden>
+              <label>De <input type="date" id="data-inicio"></label>
+              <label>Até <input type="date" id="data-fim"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Preço</legend>
+            <div class="radio-lista">
+              <label class="opt"><input type="radio" name="preco" value="todos" checked><span>Todos</span></label>
+              <label class="opt"><input type="radio" name="preco" value="gratuito"><span>Somente gratuitos</span></label>
+              <label class="opt"><input type="radio" name="preco" value="pago"><span>Somente pagos</span></label>
+            </div>
+            <div class="faixa" id="faixa-preco">
+              <label for="preco-max">Até <output id="preco-max-valor">R$ 200</output></label>
+              <input type="range" id="preco-max" min="0" max="200" step="10" value="200">
+            </div>
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Região de São Paulo</legend>
+            <div class="checkbox-lista" id="filtro-regioes"></div>
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Bairro ou espaço cultural</legend>
+            <label class="sr-only" for="filtro-local">Bairro ou espaço cultural</label>
+            <input class="input" id="filtro-local" type="text" placeholder="Ex.: Pinheiros, Teatro…">
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Distância</legend>
+            <p class="filtro-aviso" id="aviso-geo">Ative a localização para filtrar por distância.</p>
+            <button class="btn btn-pill btn-sm" id="usar-localizacao" type="button">Usar minha localização</button>
+            <div class="faixa" id="faixa-distancia" hidden>
+              <label for="distancia-max">Até <output id="distancia-max-valor">20 km</output></label>
+              <input type="range" id="distancia-max" min="1" max="30" step="1" value="20">
+            </div>
+          </fieldset>
+
+          <fieldset class="filtro-grupo">
+            <legend>Acessibilidade</legend>
+            <div class="checkbox-lista" id="filtro-acessibilidade"></div>
+          </fieldset>
+
+          <div class="filtros-rodape">
+            <button class="btn btn-solid" id="aplicar-filtros" type="button">Aplicar filtros</button>
+            <button class="btn btn-ghost" id="limpar-filtros" type="button">Limpar tudo</button>
+          </div>
+        </aside>
+        <div class="filtros-backdrop" id="filtros-backdrop" hidden></div>
+
+        <!-- ---- Resultados ---- -->
+        <div class="resultados">
+          <div class="resultados-topo">
+            <p class="contagem" id="contagem" aria-live="polite">Carregando eventos…</p>
+            <ul class="pills-ativos" id="pills-ativos" aria-label="Filtros ativos"></ul>
+          </div>
+
+          <div id="painel-lista" role="tabpanel" aria-labelledby="tab-lista">
+            <div class="grid-eventos" id="grid-eventos"></div>
+
+            <div class="estado-vazio" id="estado-vazio" hidden>
+              <h3>Nenhum evento com esses filtros</h3>
+              <p>Tente ampliar o período, incluir eventos pagos ou remover a filtragem por região.</p>
+              <button class="btn btn-solid" id="vazio-limpar" type="button">Limpar filtros</button>
+            </div>
+          </div>
+
+          <div id="painel-mapa" role="tabpanel" aria-labelledby="tab-mapa" hidden>
+            <div class="mapa-aviso">
+              Nenhum serviço de mapas está conectado ainda. O esquema abaixo posiciona os eventos
+              pelas coordenadas de demonstração — o ponto de integração está marcado em
+              <code>initMap()</code>, em <code>assets/js/app.js</code>.
+            </div>
+            <div class="mapa-layout">
+              <div class="mapa-canvas" id="mapa-canvas" role="img" aria-label="Mapa esquemático com os eventos filtrados"></div>
+              <ol class="mapa-lista" id="mapa-lista"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIAS ============ -->
+  <section class="categorias" id="categorias">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Dez maneiras<br>de sair <em>de casa</em></h2>
+        <p class="section-note">Escolha uma linguagem e veja o que está em cartaz nela agora.</p>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="como-funciona" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Da tela<br>para a <em>plateia</em></h2>
+        <p class="section-note">Três passos entre descobrir e efetivamente sair de casa.</p>
+      </div>
+
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo-num">01</span>
+          <h3>Descubra</h3>
+          <p>Filtre por data, região, preço e acessibilidade — ou deixe a curadoria editorial escolher por você.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-num">02</span>
+          <h3>Compare</h3>
+          <p>Veja endereço, transporte, classificação indicativa e condições especiais lado a lado, sem surpresa.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-num">03</span>
+          <h3>Vá</h3>
+          <p>Salve nos favoritos, adicione à sua agenda e siga para o canal oficial de ingresso ou reserva.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CURADORIA ============ -->
+  <section class="curadoria" id="curadoria">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Seleções da<br><em>semana</em></h2>
+        <p class="section-note">
+          Listas montadas pela equipe editorial do Conecta Cultura. Não há espaço patrocinado
+          nesta seção — se um dia houver, virá marcado como publicidade.
+        </p>
+      </div>
+
+      <div class="curadoria-tabs" role="tablist" aria-label="Seleções editoriais">
+        <button role="tab" class="is-active" aria-selected="true" data-cur="hoje">Acontecendo hoje</button>
+        <button role="tab" aria-selected="false" data-cur="gratuitos">Gratuitos em São Paulo</button>
+        <button role="tab" aria-selected="false" data-cur="fimdesemana">Para este fim de semana</button>
+        <button role="tab" aria-selected="false" data-cur="novidades">Novidades culturais</button>
+        <button role="tab" aria-selected="false" data-cur="perto">Perto de você</button>
+      </div>
+
+      <div class="curadoria-trilho" id="curadoria-trilho"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="news" id="newsletter">
+    <div class="wrap news-inner">
+      <div class="news-texto">
+        <h2>Toda quinta,<br>a semana <em>inteira</em><br>no seu e-mail</h2>
+        <p>Uma lista curta com o que abre, o que fecha e o que é gratuito nos próximos dias.</p>
+      </div>
+      <form class="news-form" id="form-news" novalidate>
+        <label for="email-news">Seu e-mail</label>
+        <input id="email-news" type="email" name="email" placeholder="nome@email.com"
+               autocomplete="email" aria-describedby="news-msg" required>
+        <label class="opt consent">
+          <input type="checkbox" id="news-consent" required>
+          <span>Quero receber a agenda semanal por e-mail e posso cancelar quando quiser.</span>
+        </label>
+        <button class="btn btn-solid" type="submit">Assinar a agenda</button>
+        <p class="form-msg" id="news-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section class="sobre" id="sobre">
+    <div class="wrap sobre-inner">
+      <h2 class="section-title">O que o Conecta<br>Cultura <em>faz</em></h2>
+      <div class="sobre-colunas">
+        <p>
+          São Paulo tem programação cultural todos os dias da semana, mas ela está espalhada
+          por dezenas de sites, cartazes e perfis de redes sociais. O Conecta Cultura junta
+          essa informação em um lugar só, com a mesma clareza para o show de estádio e para
+          o sarau de bairro.
+        </p>
+        <p>
+          A plataforma dá o mesmo destaque a iniciativas gratuitas e pagas, credita artistas,
+          espaços culturais e produtores, e sempre aponta para a fonte oficial de cada evento.
+          Quem organiza pode enviar sua programação; quem vai pode corrigir o que estiver errado.
+        </p>
+      </div>
+      <p class="sobre-aviso">
+        Esta é uma versão de demonstração. Todos os eventos exibidos são fictícios e servem
+        apenas para mostrar o funcionamento da interface.
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <p class="brand-name">Conecta Cultura</p>
+      <p class="footer-tag">Agenda cultural de São Paulo.</p>
+    </div>
+
+    <nav aria-label="Navegação do rodapé">
+      <h3>Navegar</h3>
+      <ul>
+        <li><a href="#explorar">Explorar eventos</a></li>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#curadoria">Seleções</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3>Participar</h3>
+      <ul>
+        <li><a href="#" data-config="sugestao">Sugerir um evento</a></li>
+        <li><a href="#" data-config="correcao">Corrigir uma informação</a></li>
+        <li><a href="#" data-config="contato">Falar com a equipe</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Institucional</h3>
+      <ul>
+        <li><a href="#" data-config="privacidade">Política de privacidade</a></li>
+        <li><a href="#" data-config="termos">Termos de uso</a></li>
+      </ul>
+      <ul class="social">
+        <li><a href="#" data-config="social-instagram">Instagram</a></li>
+        <li><a href="#" data-config="social-youtube">YouTube</a></li>
+        <li><a href="#" data-config="social-bluesky">Bluesky</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-base">
+    <p>Confirme horários, preços e endereços no canal oficial de quem organiza antes de sair de casa.</p>
+    <p>Projeto de demonstração. Links institucionais e de redes sociais ainda precisam ser configurados.</p>
+  </div>
+</footer>
+
+<!-- ============ DRAWER DE FAVORITOS ============ -->
+<aside class="drawer" id="painel-favoritos" aria-label="Seus eventos favoritos" hidden>
+  <div class="drawer-head">
+    <h2>Seus favoritos</h2>
+    <button class="icon-btn" id="fechar-favoritos"><span class="sr-only">Fechar favoritos</span><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="drawer-corpo" id="favoritos-lista"></div>
+</aside>
+<div class="drawer-backdrop" id="favoritos-backdrop" hidden></div>
+
+<!-- ============ MODAL DE DETALHES ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-fechar-modal></div>
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" id="modal-caixa">
+    <button class="icon-btn modal-fechar" data-fechar-modal><span class="sr-only">Fechar</span><span aria-hidden="true">×</span></button>
+    <div class="modal-conteudo" id="modal-conteudo"></div>
+  </div>
+</div>
+
+<button class="topo-btn" id="botao-topo" aria-label="Voltar ao topo" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
