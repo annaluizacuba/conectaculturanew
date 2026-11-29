@@ -2907,7 +2907,6 @@ body.travado{overflow:hidden}
     filter .35s ease;
 }
 
-
 .painel-cat:hover .icone-sapatilha-svg {
   transform: translateY(-3px) rotate(-4deg);
   filter: drop-shadow(
@@ -3203,13 +3202,15 @@ body.travado{overflow:hidden}
   animation: ccMarkerPulse 2.5s ease-in-out infinite;
 }
 
+/* usa a propriedade "scale" (e não "transform") para não apagar o
+   translate(-50%,-100%) que posiciona a ponta do pino no local certo */
 @keyframes ccMarkerPulse {
   0%, 100% {
-    transform: scale(1);
+    scale: 1;
   }
 
   50% {
-    transform: scale(1.12);
+    scale: 1.12;
   }
 }
 
@@ -3400,11 +3401,40 @@ body.travado{overflow:hidden}
   white-space: nowrap;
 }
 
-/* botão Ver detalhes */
+/* botão Ver detalhes
+   (o coração .fav fica de fora: ele precisa continuar position:absolute
+   no canto superior direito da capa; antes esta regra o jogava para a
+   esquerda, por cima da etiqueta de categoria) */
 .card a,
-.card button {
+.card button:not(.fav) {
   position: relative;
   z-index: 6;
+}
+
+/* =========================================================
+   CORREÇÃO DOS SELOS DA CAPA
+========================================================= */
+
+/* coração sempre no canto superior direito, acima dos selos */
+.card .fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  z-index: 4;
+}
+
+/* selos ocupam só o espaço à esquerda do coração e quebram
+   linha de forma organizada, sem passar por baixo dele */
+.card-selos {
+  right: 56px;
+  align-items: flex-start;
+  row-gap: 6px;
+}
+
+.selo {
+  white-space: nowrap;
+  line-height: 1.35;
 }
 
 /* evita que textos grandes destruam o layout */
@@ -3416,4 +3446,39 @@ body.travado{overflow:hidden}
 /* código de barras puramente decorativo */
 .card::after {
   pointer-events: none;
+}
+/* =========================================================
+   CORREÇÃO DO RODAPÉ DO CARD (preço · código de barras · Ver detalhes)
+   O código de barras tinha largura mínima e empurrava o
+   "Ver detalhes" para fora do card nos eventos pagos.
+========================================================= */
+
+.card-canhoto {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.card-barcode {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 4px;
+}
+
+@media (max-width: 560px) {
+  .card-canhoto {
+    padding: 10px 12px 14px;
+  }
+
+  .card-barcode {
+    display: none;
+  }
+
+  .card-preco {
+    font-size: .84rem;
+    white-space: normal;
+  }
+
+  .card-link {
+    font-size: .82rem;
+  }
 }
