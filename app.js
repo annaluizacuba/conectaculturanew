@@ -59,9 +59,13 @@
 
   const catLabel = id => (CATEGORIES.find(c => c.id === id) || {}).label || id;
 
-  const fmtPreco = ev => ev.isFree
-    ? 'Gratuito'
-    : 'A partir de ' + ev.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
+  /* price: null = preço não divulgado na fonte (mostra "a confirmar"). */
+  const precoConhecido = ev => ev.isFree || typeof ev.price === 'number';
+  const fmtPreco = ev => {
+    if (ev.isFree) return 'Gratuito';
+    if (typeof ev.price !== 'number') return 'Preço a confirmar';
+    return 'A partir de ' + ev.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  };
 
   const fmtData = (iso, comHora = true) => {
     const d = new Date(iso);
@@ -184,7 +188,9 @@
 
       if (estado.preco === 'gratuito' && !ev.isFree) return false;
       if (estado.preco === 'pago' && ev.isFree) return false;
-      if (!ev.isFree && ev.price > estado.precoMax) return false;
+      if (!ev.isFree && typeof ev.price === 'number' && ev.price > estado.precoMax) return false;
+      /* com teto de preço ativo, não mostra eventos de preço desconhecido */
+      if (estado.precoMax < 200 && !precoConhecido(ev)) return false;
 
       if (estado.regioes.size && !estado.regioes.has(ev.region)) return false;
 
@@ -207,7 +213,11 @@
     switch (estado.ordenacao) {
       case 'data':        return (a, b) => new Date(a.startDate) - new Date(b.startDate);
       case 'proximidade': return (a, b) => a.distanceKm - b.distanceKm;
-      case 'preco':       return (a, b) => (a.isFree ? 0 : a.price) - (b.isFree ? 0 : b.price);
+      case 'preco': {
+        /* preço desconhecido vai para o fim da lista */
+        const valor = ev => ev.isFree ? 0 : (typeof ev.price === 'number' ? ev.price : Infinity);
+        return (a, b) => valor(a) - valor(b);
+      }
       default:            return (a, b) => {
         /* Relevância: gratuitos e datas próximas primeiro, depois alfabético. */
         const peso = ev => (ev.isFree ? 0 : 1) * 1e11 + new Date(ev.startDate).getTime();
@@ -430,7 +440,9 @@
           <div class="info-item"><h4>Como chegar</h4><p>${ev.transport}</p></div>
           <div class="info-item"><h4>Preço</h4><p>${ev.isFree
             ? 'Entrada gratuita. Sujeito à lotação do espaço.'
-            : `${fmtPreco(ev)}. Meia-entrada conforme a legislação; confirme as condições com o organizador.`}</p></div>
+            : typeof ev.price === 'number'
+              ? `${fmtPreco(ev)}. Meia-entrada conforme a legislação; confirme as condições com o organizador.`
+              : 'Preço não divulgado na fonte consultada. Confira no canal oficial de venda.'}</p></div>
           <div class="info-item"><h4>Acessibilidade</h4><p>${acess.length ? acess.join(', ') : 'Sem informação disponível.'}</p></div>
           <div class="info-item"><h4>Organização</h4><p>${ev.organizer}</p></div>
         </div>
